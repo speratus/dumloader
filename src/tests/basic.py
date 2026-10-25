@@ -53,3 +53,13 @@ class BasicTests(unittest.TestCase):
             self.assertIsInstance(tc, TestConfig)
             self.assertEqual(tc.sample_key, "hello, JSON")
             self.assertEqual(tc.a_number, 42)
+
+    def test_loads_toml_config(self):
+        m = mock_open(read_data=bytes(toml_str, 'utf-8'))
+
+        with patch("builtins.open", m):
+            tc = TestConfig.from_toml("dummy_non_existent_file.toml")
+
+            assert isinstance(tc, TestConfig)
+            assert tc.sample_key == "hello, world"
+            assert tc.a_number == 42
