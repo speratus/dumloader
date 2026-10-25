@@ -1,4 +1,4 @@
-from ..dumloader import DumLoader
+from dumloader import DumLoader
 
 class SampleConfig(DumLoader):
     def config_keys(self) -> list[str]:
