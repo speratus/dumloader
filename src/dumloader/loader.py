@@ -13,7 +13,7 @@ class DumLoader:
             if expected in kwargs:
                 setattr(self, expected, kwargs[expected])
             else:
-                raise ConfigError(f"Config key {expected} not found in config file.")
+                raise ConfigError(f"Config key '{expected}' not found in config file.")
 
     @classmethod
     def from_json(cls, file_name):

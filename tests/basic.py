@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch, mock_open
 
 from dumloader import DumLoader
+from dumloader.loader import ConfigError
 
 
 class TestConfig(DumLoader):
@@ -63,3 +64,17 @@ class BasicTests(unittest.TestCase):
             assert isinstance(tc, TestConfig)
             assert tc.sample_key == "hello, world"
             assert tc.a_number == 42
+
+    def test_missing_key_throws(self):
+        class ExtraKeyConfig(DumLoader):
+            def config_keys(self) -> list[str]:
+                return ['sample_key', 'a_number', 'missing_key']
+
+        import json
+
+        data = json.loads(json_str)
+
+        with self.assertRaises(ConfigError) as cm:
+            ExtraKeyConfig(**data)
+
+        assert cm.exception.args[0] == "Config key 'missing_key' not found in config file."
