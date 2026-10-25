@@ -78,3 +78,21 @@ class BasicTests(unittest.TestCase):
             ExtraKeyConfig(**data)
 
         assert cm.exception.args[0] == "Config key 'missing_key' not found in config file."
+
+    def test_extra_key_ignored(self):
+        extra_key = """
+sample_key = "hello, extra key"
+a_number = 23
+extra_key = "This key shouldn't be parsed"
+        """
+
+        import tomllib
+
+        data = tomllib.loads(extra_key)
+
+        tc = TestConfig(**data)
+
+        assert isinstance(tc, TestConfig)
+        assert tc.sample_key == "hello, extra key"
+        assert tc.a_number == 23
+        assert not hasattr(tc, 'extra_key')
