@@ -17,8 +17,8 @@ class DumLoader:
 
     @classmethod
     def from_json(cls, file_name):
-        with open(file_name, "r") as f:
-            config = json.loads(f)
+        with open(file_name, "r", encoding='utf-8') as f:
+            config = json.load(f)
             return cls(**config)
 
     @classmethod
