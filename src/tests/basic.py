@@ -1,4 +1,6 @@
 import unittest
+from unittest.mock import patch, mock_open
+
 from dumloader import DumLoader
 
 
@@ -7,19 +9,21 @@ class TestConfig(DumLoader):
         return ["sample_key", "a_number"]
 
 
-class BasicTests(unittest.TestCase):
-
-    def setUp(self) -> None:
-        self.toml_str = """
+toml_str = """
 sample_key = "hello, world"
 a_number = 42
-        """
-        self.json_str = """
+"""
+
+json_str = """
 {
   "sample_key": "hello, JSON",
   "a_number": 42
 }
-        """
+"""
+
+
+class BasicTests(unittest.TestCase):
+
 
     def test_loads_json(self):
         import json
@@ -40,5 +44,12 @@ a_number = 42
         self.assertEqual(tc.sample_key, "hello, world")
         self.assertEqual(tc.a_number, 42)
 
-    def test_loads_config(self):
-        pass
+    def test_loads_json_config(self):
+        m = mock_open(read_data=json_str)
+
+        with patch("builtins.open", m):
+            tc = TestConfig.from_json("dummy_non_existent_file.json")
+
+            self.assertIsInstance(tc, TestConfig)
+            self.assertEqual(tc.sample_key, "hello, JSON")
+            self.assertEqual(tc.a_number, 42)
