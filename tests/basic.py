@@ -1,3 +1,5 @@
+import tomllib
+import json
 import unittest
 from unittest.mock import patch, mock_open
 
@@ -27,7 +29,6 @@ class BasicTests(unittest.TestCase):
 
 
     def test_loads_json(self):
-        import json
         d = json.loads(json_str)
 
         tc = TestConfig(**d)
@@ -37,7 +38,6 @@ class BasicTests(unittest.TestCase):
         self.assertEqual(tc.a_number, 42)
 
     def test_loads_toml(self):
-        import tomllib
         toml = tomllib.loads(toml_str)
 
         tc = TestConfig(**toml)
@@ -70,8 +70,6 @@ class BasicTests(unittest.TestCase):
             def config_keys(self) -> list[str]:
                 return ['sample_key', 'a_number', 'missing_key']
 
-        import json
-
         data = json.loads(json_str)
 
         with self.assertRaises(ConfigError) as cm:
@@ -85,8 +83,6 @@ sample_key = "hello, extra key"
 a_number = 23
 extra_key = "This key shouldn't be parsed"
         """
-
-        import tomllib
 
         data = tomllib.loads(extra_key)
 
