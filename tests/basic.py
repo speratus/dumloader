@@ -27,7 +27,7 @@ class BasicTests(unittest.TestCase):
 
     def test_loads_json(self):
         import json
-        d = json.loads(self.json_str)
+        d = json.loads(json_str)
 
         tc = TestConfig(**d)
 
@@ -37,7 +37,7 @@ class BasicTests(unittest.TestCase):
 
     def test_loads_toml(self):
         import tomllib
-        toml = tomllib.loads(self.toml_str)
+        toml = tomllib.loads(toml_str)
 
         tc = TestConfig(**toml)
         self.assertIsInstance(tc, TestConfig)
