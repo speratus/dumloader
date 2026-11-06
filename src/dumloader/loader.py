@@ -6,12 +6,20 @@ class ConfigError(Exception):
 
 class DumLoader:
     def config_keys(self) -> list[str]:
-        pass
+        return []
+
+    def custom_initializers(self) -> dict:
+        return {}
 
     def __init__(self, **kwargs):
+        initializers = self.custom_initializers()
+
         for expected in self.config_keys():
             if expected in kwargs:
-                setattr(self, expected, kwargs[expected])
+                val = kwargs[expected]
+                if expected in initializers:
+                    val = initializers[expected](**val)
+                setattr(self, expected, val)
             else:
                 raise ConfigError(f"Config key '{expected}' not found in config file.")
 
