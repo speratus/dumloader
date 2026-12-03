@@ -49,3 +49,16 @@ class NestedTests(unittest.TestCase):
         assert tc.nested_config.inner_key_one == "Inner string"
         assert tc.nested_config.inner_key_two == 74
 
+    def test_custom_initializers_work_as_functions(self):
+        class ValidatingOuterConfig(OuterConfig):
+            def custom_initializers(self) -> dict:
+                return {
+                    "nested_config": InnerConfig,
+                    "outer_key_2": lambda value: value + 1,
+                }
+
+        d = json.loads(json_str)
+
+        tc = ValidatingOuterConfig(**d)
+
+        assert tc.outer_key_2 == 112
