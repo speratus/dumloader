@@ -24,7 +24,7 @@ class MyConfig(DumLoader):
     config_one: str
     num_option: int
     
-    def config_two(self) -> str:
+    def config_keys(self) -> str:
         return ['config_one', 'num_option']
 ```
 
@@ -42,10 +42,51 @@ from any dictionary variable:
 ```py
 config_options = {
     'config_one': 'Hello, DumLoader',
-    'num_options': 42
+    'num_option': 42
 }
 
 my_config = MyConfig(**config_options)
+```
+
+Config values can be accessed like regular object properties:
+```py
+print(my_config.config_one)
+# Prints Hello, DumLoader
+
+print(my_config.num_option)
+# Prints 42
+```
+
+### Nested Configs
+
+You can load a nested configuration by taking advantage of the `custom_initializers()` method. This method should return
+a dictionary where the keys correspond to property names and the values are functions that will run on the values of 
+those functions. While this feature is intended for loading nested configurations, it could also be used to validate
+config values.
+
+```py
+class MyOuterConfig(DumLoader):
+    important_key: str
+    inner_config: MyConfig
+    
+    def config_keys(self):
+        return ['important_key', 'inner_config']
+    
+    def custom_initializers(self):
+        return {
+            'inner_config': MyConfig # Because we are making a nested config, this needs to be the classes' constructor.
+        }
+```
+
+This sample will load the values of `inner_config` into a `MyConfig` object. The inner keys can be accessed in exactly
+the way you would expect:
+
+```py
+print(my_config.inner_config.config_one)
+# Prints Hello, DumLoader
+
+print(my_config.inner_config.num_option)
+# Prints 42
 ```
 
 ## Installation
