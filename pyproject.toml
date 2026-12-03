@@ -11,6 +11,15 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Utilities",
 ]
+authors = [
+    { name="Andrew Luchuk", email="andrew.luchuk@outlook.com"}
+]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://github.com/speratus/dumloader"
+Issues = "https://github.com/speratus/dumloader/issues"
 
 [build-system]
 requires = ["hatchling"]
