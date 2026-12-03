@@ -6,6 +6,9 @@ will return lists of key-value pairs and that those keys map directly to fields 
 It performs no verification of any kind on the loaded data (hence the moniker "naive"). As such, it is not intended to 
 be used in any environment where untrusted data may be loaded.
 
+This project was born out of a need for a fast, simple, and reusable configuration loader tool. I needed to load only
+config files that I could manually verify, and as such, strong security is a non-goal.
+
 It really has only two quality of life features:
 
 * Helper methods to quickly load configuration objects from path strings
@@ -44,3 +47,7 @@ config_options = {
 
 my_config = MyConfig(**config_options)
 ```
+
+## Installation
+
+DumLoader can be downloaded from [PyPI](https://pypi.org/project/dumloader/) using your package manager of choice.
