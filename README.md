@@ -92,3 +92,11 @@ print(my_config.inner_config.num_option)
 ## Installation
 
 DumLoader can be downloaded from [PyPI](https://pypi.org/project/dumloader/) using your package manager of choice.
+
+## Non-Goals
+
+DumLoader is intended to be light-weight. It is not intended to be secure against deserialization attacks. For that
+reason, you are expected to vet every config that could be loaded by DumLoader.
+
+Do not ask for or expect updates that decrease attack vectors as I only plan to make updates that serve my immediate
+needs.
