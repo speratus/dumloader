@@ -18,7 +18,10 @@ class DumLoader:
             if expected in kwargs:
                 val = kwargs[expected]
                 if expected in initializers:
-                    val = initializers[expected](**val)
+                    if isinstance(val, dict):
+                        val = initializers[expected](**val)
+                    else:
+                        val = initializers[expected](val)
                 setattr(self, expected, val)
             else:
                 raise ConfigError(f"Config key '{expected}' not found in config file.")
