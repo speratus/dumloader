@@ -74,7 +74,7 @@ class MyOuterConfig(DumLoader):
     
     def custom_initializers(self):
         return {
-            'inner_config': MyConfig # Because we are making a nested config, this needs to be the classes' constructor.
+            'inner_config': MyConfig # Because we are making a nested config, this needs to be the class's constructor.
         }
 ```
 
