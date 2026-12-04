@@ -18,7 +18,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 
 [project.urls]
-Homepage = "https://github.com/speratus/dumloader"
+source = "https://github.com/speratus/dumloader"
 Issues = "https://github.com/speratus/dumloader/issues"
 
 [build-system]
