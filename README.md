@@ -28,6 +28,11 @@ class MyConfig(DumLoader):
         return ['config_one', 'num_option']
 ```
 
+The `config_keys()` method must return a comprehensive list of all values to load. Any value in the config file that is
+not included in that list will not be loaded by the configuration object. Relatedly, if a property name is included
+in the `config_keys()` list but is not present in the loaded config data, dumloader will raise a `ConfigError` 
+exception explaining which key is missing.
+
 Once you have a derived class, you can load a config like so:
 ```py
 my_config = MyConfig.load_json('path/to/config.json')
